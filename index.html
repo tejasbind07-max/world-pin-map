@@ -9,7 +9,6 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://unpkg.com">
-  <link rel="preconnect" href="https://tile.openstreetmap.org">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -27,22 +26,18 @@
 
     <section class="workspace" aria-label="Your travel map">
       <aside class="sidebar" id="sidebar">
-        <div class="sidebar-heading">
-          <div><p class="eyebrow">YOUR PERSONAL ATLAS</p><h1>World, collected.</h1></div>
-          <button class="icon-button mobile-close" id="close-sidebar" aria-label="Close places panel">×</button>
-        </div>
+        <div class="sidebar-heading"><div><p class="eyebrow">YOUR PERSONAL ATLAS</p><h1>World, collected.</h1></div><button class="icon-button mobile-close" id="close-sidebar" aria-label="Close places panel">×</button></div>
         <p class="intro">Pin the places you love. Keep a little room for the places you’re still dreaming about.</p>
-
-        <form class="search-form" id="search-form" role="search">
-          <span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search a city or place…" autocomplete="off" aria-label="Search a city or place"><kbd>↵</kbd>
-        </form>
+        <button class="primary-button sidebar-add" id="sidebar-add"><span aria-hidden="true">＋</span> Add a place</button>
+        <form class="search-form" id="search-form" role="search"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search a city or place…" autocomplete="off" aria-label="Search a city or place"><kbd>↵</kbd></form>
         <div id="search-results" class="search-results" hidden></div>
-
         <div class="collection-tabs" role="tablist" aria-label="Filter saved places">
           <button class="collection-tab active" data-filter="all" role="tab" aria-selected="true">All <span id="count-all">0</span></button>
           <button class="collection-tab" data-filter="favorite" role="tab" aria-selected="false"><span class="tab-dot favorite-dot"></span> Loved <span id="count-favorite">0</span></button>
           <button class="collection-tab" data-filter="wishlist" role="tab" aria-selected="false"><span class="tab-dot wishlist-dot"></span> Wishlist <span id="count-wishlist">0</span></button>
+          <button class="collection-tab" data-filter="visited" role="tab" aria-selected="false"><span class="tab-dot visited-dot"></span> Visited <span id="count-visited">0</span></button>
         </div>
+        <div class="filter-row"><label for="category-filter">Category</label><select id="category-filter"><option value="all">All categories</option><option>Restaurant</option><option>Cafe</option><option>Landmark</option><option>City</option><option>Nature</option><option>Accommodation</option><option>Shopping</option><option>Bucket list</option><option>Other</option></select></div>
         <div class="list-heading"><span id="list-title">YOUR PLACES</span><button id="export-button" class="text-button" title="Download a backup of your places">Export</button></div>
         <div id="place-list" class="place-list" aria-live="polite"></div>
         <div class="sidebar-footer"><span class="privacy-icon">◈</span><span>Your places are saved on this device.</span><button id="import-button" class="text-button">Import</button><input id="import-input" type="file" accept="application/json" hidden></div>
@@ -55,38 +50,30 @@
         <div class="map-caption"><span class="caption-pulse"></span><span>THE WORLD IS YOURS TO KEEP</span></div>
         <div class="map-hint" id="map-hint"><span>＋</span> Tap anywhere on the map to pin a place</div>
         <div class="scale-wrap"><div id="map-scale" class="map-scale"></div><span id="scale-label">—</span></div>
-        <button class="zoom-home" id="world-view" aria-label="Show the whole world" title="Show the whole world">⌂</button>
-        <section class="nearby-card" id="nearby-card" hidden aria-live="polite">
-          <div class="nearby-card-head"><div><p class="eyebrow">A LITTLE CLOSER</p><h2>Nearby discoveries</h2></div><button class="icon-button" id="close-nearby" aria-label="Close nearby places">×</button></div>
-          <p class="nearby-subtitle" id="nearby-subtitle">Places worth a wander, around your pin.</p>
-          <div id="nearby-list" class="nearby-list"></div>
-          <p class="nearby-credit">Community places from OpenStreetMap</p>
-        </section>
+        <div class="map-tools" aria-label="Map controls"><button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button><button id="world-view" aria-label="Show the whole world" title="Show the whole world">⌂</button></div>
+        <div class="compass" id="compass" title="North is up"><span class="compass-n">N</span><span class="compass-needle">▲</span><span class="compass-south">●</span></div>
+        <button class="discover-button" id="discover-button">✧ Discover nearby</button>
+        <section class="nearby-card" id="nearby-card" hidden aria-live="polite"><div class="nearby-card-head"><div><p class="eyebrow">A LITTLE CLOSER</p><h2>Nearby discoveries</h2></div><button class="icon-button" id="close-nearby" aria-label="Close nearby places">×</button></div><p class="nearby-subtitle" id="nearby-subtitle">Places worth a wander, around your pin.</p><div id="nearby-list" class="nearby-list"></div><p class="nearby-credit">Community places from OpenStreetMap</p></section>
         <div id="toast" class="toast" role="status" aria-live="polite"></div>
       </section>
     </section>
-
     <footer class="app-footer"><span>Made for the curious.</span><span><span class="footer-dot"></span> Powered by OpenStreetMap</span></footer>
   </main>
 
   <dialog id="place-dialog" class="place-dialog">
-    <form id="place-form" method="dialog">
+    <form id="place-form">
       <div class="dialog-top"><div><p class="eyebrow" id="dialog-eyebrow">ADD TO YOUR ATLAS</p><h2 id="dialog-title">A place to remember.</h2></div><button type="button" class="icon-button" id="dialog-close" aria-label="Close">×</button></div>
-      <p class="dialog-coordinates" id="dialog-location">Choose a spot on the map</p>
-      <input type="hidden" id="place-id">
-      <input type="hidden" id="place-lat">
-      <input type="hidden" id="place-lng">
-      <label class="field-label" for="place-name">What’s it called?</label>
-      <input class="text-field" id="place-name" maxlength="90" required placeholder="A tiny cafe, a big adventure…">
-      <label class="field-label" for="place-notes">Add a note <span>OPTIONAL</span></label>
-      <textarea class="text-field notes-field" id="place-notes" maxlength="500" rows="3" placeholder="What made it special? What do you want to remember?"></textarea>
-      <fieldset class="type-choices"><legend class="field-label">Save this as</legend>
-        <label class="type-choice"><input type="radio" name="place-type" value="favorite" checked><span class="choice-card"><span class="choice-icon favorite-icon">♥</span><span><strong>Loved it</strong><small>Somewhere you’ve been</small></span></span></label>
-        <label class="type-choice"><input type="radio" name="place-type" value="wishlist"><span class="choice-card"><span class="choice-icon wishlist-icon">✦</span><span><strong>On my wishlist</strong><small>Somewhere to dream about</small></span></span></label>
-      </fieldset>
+      <p class="dialog-coordinates" id="dialog-location">Choose a spot on the map</p><input type="hidden" id="place-id"><input type="hidden" id="place-lat"><input type="hidden" id="place-lng">
+      <label class="field-label" for="place-name">What’s it called?</label><input class="text-field" id="place-name" maxlength="90" required placeholder="A tiny cafe, a big adventure…">
+      <label class="field-label" for="place-address">Address <span>LOOKED UP FROM THE MAP</span></label><input class="text-field" id="place-address" maxlength="240" placeholder="Address will appear here" autocomplete="street-address">
+      <div class="field-grid"><div><label class="field-label" for="place-status">Status</label><select class="text-field" id="place-status"><option value="favorite">Favorite</option><option value="visited">Visited</option><option value="wishlist">Wishlist</option></select></div><div><label class="field-label" for="place-category">Category</label><select class="text-field" id="place-category"><option>Restaurant</option><option>Cafe</option><option>Landmark</option><option>City</option><option>Nature</option><option>Accommodation</option><option>Shopping</option><option>Bucket list</option><option>Other</option></select></div></div>
+      <label class="field-label" for="place-notes">Add a note <span>OPTIONAL</span></label><textarea class="text-field notes-field" id="place-notes" maxlength="500" rows="3" placeholder="What made it special? What do you want to remember?"></textarea>
+      <section class="album-editor"><div class="album-heading"><label class="field-label" for="media-input">Pin album <span>PHOTOS & VIDEOS</span></label><label class="media-add" for="media-input">＋ Add media</label><input id="media-input" type="file" accept="image/*,video/*" multiple hidden></div><p class="album-help">Media stays in this browser on this device. Available storage depends on your device.</p><div id="media-preview" class="media-preview"></div></section>
       <div class="dialog-actions"><button type="button" class="secondary-button" id="cancel-place">Cancel</button><button type="submit" class="primary-button" id="save-place">Save to my atlas <span>↗</span></button></div>
     </form>
   </dialog>
+
+  <dialog id="album-dialog" class="album-dialog"><div class="album-viewer"><div class="album-viewer-head"><span id="album-counter"></span><button type="button" class="icon-button" id="album-close" aria-label="Close album">×</button></div><button type="button" id="album-prev" class="album-nav" aria-label="Previous media">‹</button><div id="album-content" class="album-content"></div><button type="button" id="album-next" class="album-nav" aria-label="Next media">›</button></div></dialog>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
   <script src="app.js"></script>
