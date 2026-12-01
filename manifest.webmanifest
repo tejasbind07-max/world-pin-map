@@ -1,0 +1,13 @@
+{
+  "name": "Atlas — Your world, your way",
+  "short_name": "Atlas",
+  "description": "Save the places you love and plan the places you dream of visiting.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f3",
+  "theme_color": "#10211e",
+  "orientation": "any",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
