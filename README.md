@@ -1,4 +1,4 @@
-# My World Atlas — Your Personal Travel Map & Memory Keeper
+# My World Atlas - Your Personal Travel Map & Memory Keeper
 
 **What It Does & Why I Built It**
 My World Atlas is a private, interactive world map that lives right inside your web browser. Instead of storing your personal travel memories on someone else's computer, everything—your pins, photos, videos, and notes—stays safely on your own phone or laptop, with no sign-ups or cloud accounts needed.
