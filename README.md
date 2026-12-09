@@ -6,7 +6,6 @@ My World Atlas is a private, interactive world map that lives right inside your 
 **Who Is It For?**
 * **Busy Travelers:** Save restaurants, hotels, and landmarks in seconds, auto-fill street addresses, and download an offline cheat sheet that works even in Airplane Mode.
 * **Explorers & Foodies:** Keep track of places you have already visited vs. places on your wishlist, and get smart suggestions for cool nearby spots based on what you like most.
-* **Privacy-First Users:** Keep your personal travel diary locked behind a 4-number passcode right on your own device.
 
 **Cool Features**
 * **Day, Night & Satellite Maps:** Spin the globe, switch between bright Day Mode and cozy Night Mode, or flip between a street map and real satellite views from space.
