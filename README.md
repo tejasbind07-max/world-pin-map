@@ -1,21 +1,14 @@
-# Atlas — your world, your way
+World Atlas - Your Personal Travel Map & Memory Keeper
 
-Atlas is a responsive, installable travel map for collecting places you love and destinations you dream about.
+What It Does & Why I Built It: World Atlas is a private, interactive world map that lives right inside your web browser. Instead of storing your personal travel memories on someone else's computer, everything including your pins, photos, videos, and notes stays safely on your own phone or laptop, with no sign-ups or cloud accounts needed.
 
-## Run and publish
+Who Is It For?: 
+	•	Busy Travelers: Save restaurants, hotels, and landmarks in seconds, auto-fill street addresses, and download an offline cheat sheet that works even in Airplane Mode.
 
-Run locally with `python3 -m http.server 8000` and open `http://localhost:8000` (or use the included start scripts). Do not open `index.html` directly as a `file://` page. To deploy, enable GitHub Pages with the included workflow from Settings → Pages → GitHub Actions. Open its HTTPS URL in iPhone Safari and choose Share → Add to Home Screen.
-
-## Features
-
-- World map with mouse-wheel, touch, pinch and on-screen zoom controls; north compass and distance scale.
-- Save pins as favorite, visited, or wishlist; add a category, notes and address looked up from the pin location.
-- Add multiple photos and videos to a pin's local album and browse them with previous/next controls. The number of media items is limited by available browser/device storage.
-- Search places, see nearby mapped restaurants/cafes/attractions, and ask for suggestions near your current location.
-- Day/night map style, responsive mobile/desktop layout, and import/export of place data.
-
-## Map data and privacy
-
-The map uses Leaflet with OpenStreetMap map data and a CARTO dark style. Google Maps and Apple Maps tiles are not bundled: they require using their respective products according to their licensing and integration terms. Map details and freshness depend on the map provider and region.
-
-Pins and media are stored locally in the browser on the current device. There is no account, password login, or cross-device syncing in this static version. A password-only login in front-end code would not secure private data; secure sync needs a backend with authentication and private cloud storage. Place data export does not include attached media. Search, reverse geocoding, and nearby discovery send the relevant query or coordinates to public OpenStreetMap community services. Follow their usage policies; a public app with many users should use a dedicated provider and backend.
+Features: 
+	•	Day, Night & Satellite Maps: Spin the globe, switch between bright Day Mode and cozy Night Mode, or flip between a street map and real satellite views from space.
+	•	Custom Emoji Pins: Drop a pin anywhere, let the map find the street address automatically, and create your own custom categories (like Sushi, Hiking, or Museums) that automatically pick a matching emoji.
+	•	Drag-to-Measure Distances: Press and hold any pin and drag a line to another pin to see how far apart they are in kilometers, meters, miles, or feet.
+	•	Smart Nearby Suggestions: Tap AI For You to discover real landmarks, walks, and restaurants near your live location—complete with photos and fun facts.
+	•	Automatic Photo Albums & Postcards: Photos and videos added to a pin automatically turn into a neat photo album with captions, custom covers, and a downloadable travel stats postcard.
+	•	Passcode Lock & Phone-to-Laptop Sync: Protect your map with a secret 4-number passcode (plus a 12-letter backup key if you forget it), and sync your pins directly between your phone and laptop using a 6-number pairing code. 
